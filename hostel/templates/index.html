@@ -1,0 +1,208 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Golden Heven Ladies Hostel</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" />
+    <link rel="icon" href="{% static 'images/hostelicon.png' %}" />
+
+    <style>
+      body {
+        background-color: #fff0f6;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      /* Navbar */
+      .navbar {
+        background: linear-gradient(to right, #f8bbd0, #f48fb1);
+        color: white;
+      }
+
+      .navbar-brand {
+        color: white !important;
+        font-weight: 700;
+        font-size: 1.3rem;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background-image: url("{% static 'images/front.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        height: 650px;
+        position: relative;
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .hero-section::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(226, 115, 150, 0.6);
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-content h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .hero-content p {
+        font-size: 1.2rem;
+        margin-bottom: 25px;
+      }
+
+      .btn-custom {
+        background-color: #ec407a;
+        border: none;
+        color: white;
+        border-radius: 30px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .btn-custom:hover {
+        background-color: #d81b60;
+        transform: scale(1.05);
+      }
+
+      /* Features Section */
+      .features {
+        padding: 60px 0;
+        background-color: #ffe6ef;
+      }
+
+      .feature-card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0px 4px 10px rgba(255, 192, 203, 0.5);
+        transition: transform 0.3s ease;
+        background-color: #fff;
+      }
+
+      .feature-card:hover {
+        transform: translateY(-8px);
+      }
+
+      .feature-card img {
+        height: 250px;
+        object-fit: cover;
+      }
+
+      .feature-card .card-body {
+        background-color: #fff;
+        color: #e04784;
+        text-align: center;
+      }
+
+      footer {
+        background: linear-gradient(to right, #f48fb1, #f06292);
+        color: white;
+        padding: 20px;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Navbar -->
+    
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-content">
+        <i class="bi bi-house-heart-fill fs-1"></i>
+        <h1>Welcome to Golden Heven</h1>
+        <p>Where comfort, safety, and care meet elegance 💕</p>
+        <div>
+          <a href="{% url 'login_view' %}" class="btn btn-custom m-2">
+            <i class="bi bi-person-badge"></i> Admin Login
+          </a>
+          <a href="{% url 'login_view' %}" class="btn btn-custom m-2">
+            <i class="bi bi-mortarboard"></i> Student Login
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <h2 class="text-center text-danger mb-5 fw-bold">Our Features</h2>
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+          <div class="col">
+            <div class="card feature-card">
+              <img src="{% static 'images/studnt.jpg' %}" class="card-img-top" alt="Student Management">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Student Management</h5>
+                <p class="card-text">Add, update, and manage student details easily.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card feature-card">
+              <img src="{% static 'images/pink4.jpg' %}" class="card-img-top" alt="Room Allocation">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Room Allocation</h5>
+                <p class="card-text">Organize and assign rooms effortlessly.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card feature-card">
+              <img src="{% static 'images/complaint.webp' %}" class="card-img-top" alt="Complaints">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Complaint System</h5>
+                <p class="card-text">Submit and track complaints with ease.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col">
+            <div class="card feature-card">
+              <img src="{% static 'images/ANNOUN.webp' %}" class="card-img-top" alt="Announcements">
+              <div class="card-body">
+                <h5 class="card-title fw-bold">Announcements</h5>
+                <p class="card-text">Stay updated with all hostel notices.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2025 Golden Heven Ladies Hostel | Designed with 💗 by Hostel Team</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

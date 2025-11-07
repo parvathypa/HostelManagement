@@ -1,0 +1,81 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Barbie Glam Rooms</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f2, #ffb6c1);
+            font-family: 'Poppins', sans-serif;
+            padding: 20px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff1493;
+            text-shadow: 0 0 8px #ff69b4;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            border-radius: 20px;
+            background: #fff0f5;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-align: center;
+            padding-bottom: 15px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 105, 180, 0.5);
+        }
+
+        .card img {
+            border-radius: 15px;
+            width: 100%;
+            max-width: 200px;
+            margin-top: 15px;
+        }
+
+        .card-title {
+            color: #ff1493;
+            font-weight: bold;
+        }
+
+        .card-text {
+            color: #ff69b4;
+        }
+    </style>
+</head>
+
+<body>
+    <h2>💖 Room Listings 💕</h2>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for i in prdcts %}
+        <div class="col d-flex justify-content-center">
+            <div class="card h-100">
+                <img src="{{ i.image.url }}" alt="Room Image">
+                <div class="card-body">
+                    <h5 class="card-title">Room {{ i.rnum }}</h5>
+                    <h5 class="card-title">Price: ${{ i.price }}</h5>
+                    <p class="card-text">{{ i.desp }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+</body>
+
+</html>

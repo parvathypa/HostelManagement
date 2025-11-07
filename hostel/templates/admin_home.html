@@ -1,0 +1,152 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Admin Panel 💖</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        /* 🌸 Background with Image and Soft Pink Overlay */
+        body {
+            background-image: 
+               
+                url("{% static 'images/girls1.webp' %}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Poppins', sans-serif;
+            color: #ff4da6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ✨ Page Text & Titles */
+        h1 {
+            text-align: center;
+            color: hwb(300 95% 4%);
+            font-weight: 600;
+            margin-top: 20px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .btn-primary {
+            background-color: #ff66b2;
+            border: none;
+            border-radius: 50px;
+            padding: 10px 20px;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background-color: #ff4da6;
+            transform: scale(1.05);
+        }
+
+        /* 🌷 Offcanvas Sidebar */
+        .offcanvas-start {
+            width: 250px;
+            background: rgba(255, 102, 178, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+        }
+
+        .offcanvas-header {
+            background-color: rgba(255, 182, 217, 0.95);
+            color: white;
+        }
+
+        .offcanvas-title {
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+        }
+
+        .offcanvas-body a h5 {
+            font-family: 'Georgia', serif;
+            padding: 8px 0;
+            transition: 0.3s;
+            color: #fff;
+        }
+
+        .offcanvas-body a h5:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            padding-left: 10px;
+        }
+
+        /* 👑 Admin Section */
+        .admin {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .admin h3 {
+            font-size: 30px;
+            color: #cdcacc;
+            font-weight: 500;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.7);
+        }
+
+        .admin a {
+            background-color: #f1eaee;
+            color: white;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .admin a:hover {
+            background-color: #efd8e1;
+        }
+
+        /* 🌺 Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background-color: #ff99cc;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 🌸 Menu Button -->
+    <button class="btn btn-primary m-3" type="button"
+        data-bs-toggle="offcanvas" data-bs-target="#adminSidebar"
+        aria-controls="adminSidebar">
+        <i class="bi bi-list-ul"></i> Menu
+    </button>
+
+    <!-- 💕 Left Sidebar (Offcanvas) -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="adminSidebar" aria-labelledby="adminSidebarLabel">
+        <div class="offcanvas-header">
+            <h5 class="offcanvas-title" id="adminSidebarLabel"><i class="bi bi-gear-fill"></i> Admin Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <a href="{% url 'upload_stud' %}"><h5><i class="bi bi-house-heart"></i>ADD STUDENTS </h5></a>
+            <a href="{% url 'complaints' %}"><h5><i class="bi bi-person-lines-fill"></i>COMPLAINTS</h5></a>
+            <a href="{% url 'add_announcement' %}"><h5><i class="bi bi-bag-heart"></i> ANNOUNCEMENTS</h5></a>
+            <a href="{% url 'add_student' %}"><h5><i class="bi bi-clipboard-check"></i> MANAG ROOM</h5></a>
+            <a href="{% url 'logout_view' %}"><h5><i class="bi bi-box-arrow-right"></i> LOGOUT</h5></a>
+        </div>
+    </div>
+
+    <!-- 👩‍💼 Admin Main Section -->
+    <div class="admin">
+        <h1>Welcome, Admin 💼</h1>
+        <h3>You are logged into the <strong>Golden Haven</strong> Admin Panel.</h3>
+    </div>
+
+    <!-- Bootstrap JS (Required for Offcanvas) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

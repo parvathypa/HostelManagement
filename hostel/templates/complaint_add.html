@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>Girly Complaints Page</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous" />
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <style>
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+            font-family: 'Quicksand', sans-serif;
+            padding-top: 20px;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff69b4;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: #fff0f5;
+            border-radius: 25px;
+            border: 2px solid #ffb6c1;
+            box-shadow: 0 8px 20px rgba(255, 182, 193, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) rotate(-1deg);
+            box-shadow: 0 12px 25px rgba(255, 182, 193, 0.6);
+        }
+
+        .card-body {
+            text-align: center;
+        }
+
+        .card-title {
+            color: #ff1493;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            color: #c71585;
+        }
+
+        /* Decorative hearts */
+        .card::before {
+            content: '💖';
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+        }
+
+        .btn-custom {
+            background: linear-gradient(45deg, #ffb6c1, #ff69b4);
+            color: white;
+            border-radius: 50px;
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-custom:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 15px rgba(255, 105, 180, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Complaints Dashboard 💕</h1>
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for i in comp %}
+            <div class="col d-flex justify-content-center">
+                <div class="card h-100 p-3">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ i.date }}</h5>
+                        <h5 class="card-title">{{ i.complaints }}</h5>
+                        <p class="card-text">{{ i.images }}</p>
+                        <button class="btn btn-custom mt-3">View</button>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+        integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+        crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+        integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

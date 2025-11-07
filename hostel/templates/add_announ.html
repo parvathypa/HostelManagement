@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Girly Form 🌷</title>
+
+    <style>
+        /* 🌸 Background and layout */
+        body {
+            background: linear-gradient(135deg, #ffe6f0, #ffd1e8);
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* 🌺 Form container */
+        .girly-container {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(255, 105, 180, 0.2);
+            padding: 40px 30px;
+            width: 350px;
+            text-align: center;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .girly-container:hover {
+            box-shadow: 0 10px 25px rgba(255, 105, 180, 0.35);
+            transform: translateY(-3px);
+        }
+
+        /* 💖 Header */
+        h1 {
+            color: #ff66b2;
+            font-size: 26px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        /* 💅 Form styling */
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        select,
+        textarea {
+            padding: 10px;
+            border: 2px solid #ffcce0;
+            border-radius: 12px;
+            font-size: 14px;
+            outline: none;
+            transition: 0.3s;
+            background-color: #fff8fb;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #ff80c0;
+            box-shadow: 0 0 8px rgba(255, 105, 180, 0.4);
+        }
+
+        /* 💋 Button styling */
+        button {
+            background-color: #ff66b2;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        button:hover {
+            background-color: #ff4da6;
+            transform: scale(1.05);
+        }
+
+        /* 🌼 Footer */
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #ff99cc;
+        }
+
+        /* 🌷 Cute emoji effect */
+        .emoji {
+            font-size: 22px;
+        }
+    </style>
+</head>
+<body>
+    <div class="girly-container">
+        <h1>💖 Girly Form 💖</h1>
+        <form action="" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ forms }}
+            <button type="submit">✨ Submit ✨</button>
+        </form>
+        <div class="footer">Made with 💕 and pink power!</div>
+    </div>
+</body>
+</html>

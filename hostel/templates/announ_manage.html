@@ -1,0 +1,137 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>💖 Barbie Glam Food & Fees 💋</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        /* 🌸 Barbie Gradient Background */
+        body {
+            background: linear-gradient(135deg, #ff4da6, #ff80bf, #ffcce6);
+            background-size: 400% 400%;
+            animation: gradientMove 8s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            color: #b30059;
+            min-height: 100vh;
+            margin: 0;
+            padding: 50px 30px;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 💕 Title */
+        h2 {
+            text-align: center;
+            color: #fff;
+            text-shadow: 0 0 8px #ff66b2, 0 0 18px #fff;
+            font-size: 34px;
+            font-weight: 700;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            animation: sparkle 2s infinite ease-in-out;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { text-shadow: 0 0 8px #fff, 0 0 18px #ff66b2; }
+            50% { text-shadow: 0 0 18px #fff, 0 0 25px #ff1493; }
+        }
+
+        /* 💎 Card Styling */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.4);
+            transition: all 0.3s ease-in-out;
+            width: 100%;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 10px 25px rgba(255, 51, 153, 0.6);
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-title {
+            color: #ff1493;
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .card-text {
+            color: #b30059;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        /* 💅 Cute Decorations */
+        .card::after {
+            content: "💖";
+            position: absolute;
+            font-size: 30px;
+            color: #ff99cc;
+            top: 10px;
+            right: 20px;
+            opacity: 0.4;
+        }
+
+        /* 🌷 Grid */
+        .row {
+            row-gap: 30px;
+        }
+
+        /* 🌼 Footer */
+        .footer {
+            text-align: center;
+            color: #fff;
+            margin-top: 50px;
+            font-size: 14px;
+            text-shadow: 0 0 5px #ff66b2;
+        }
+
+    </style>
+</head>
+
+<body>
+    <h2>💋 Barbie Glam Food, Fees & Cleaning 💄</h2>
+
+    <div class="container">
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            {% for i in announ %}
+            <div class="col">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <h5 class="card-title"><i class="bi bi-cup-straw"></i>food :{{ i.food }}</h5>
+                        <h5 class="card-title"><i class="bi bi-cash-stack"></i> ₹ :{{ i.fee }}</h5>
+                        <p class="card-text"><i class="bi bi-stars"></i>cleaning: {{ i.cleaning }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="footer">
+        ✨ Made with 💕 Glam & Sparkle by Barbie Admin ✨
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

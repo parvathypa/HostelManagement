@@ -1,0 +1,193 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Haven | Student Registration</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f3a7ea, hsl(330, 97%, 73%), #fdbafb);
+            background-image: url("{% static 'images/bluewave.jpg' %}");
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            animation: fadeInBg 1.5s ease-in-out;
+        }
+
+        @keyframes fadeInBg {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .register-container {
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            padding: 45px 40px;
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(237, 126, 174, 0.3);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .logo-icon {
+            font-size: 3.8rem;
+            color: #e170bf;
+            text-shadow: 0 0 10px rgba(209, 131, 197, 0.4);
+            animation: rotateLogo 7s linear infinite;
+        }
+
+        @keyframes rotateLogo {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        h1 {
+            color: #e68dec;
+            font-weight: 700;
+            margin-top: 10px;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #f77fe1;
+        }
+
+        input {
+            border: 2px solid transparent;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            padding: 10px;
+        }
+
+        input:focus {
+            border-color: #96688c;
+            box-shadow: 0 0 15px rgba(239, 132, 237, 0.4);
+            transform: scale(1.02);
+        }
+
+        .btn-submit {
+            width: 100%;
+            border-radius: 30px;
+            font-weight: 600;
+            background: linear-gradient(to right, #f586e7, #f584ce);
+            color: white;
+            border: none;
+            margin-top: 15px;
+            transition: all 0.3s ease-in-out;
+            padding: 12px;
+            box-shadow: 0 0 12px rgba(244, 130, 210, 0.4);
+        }
+
+        .btn-submit:hover {
+            background: linear-gradient(to right, #e970cd, #f47dc4);
+            transform: scale(1.06);
+            box-shadow: 0 0 20px rgba(251, 149, 237, 0.6);
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.95rem;
+        }
+
+        .footer-text a {
+            text-decoration: none;
+            color: #f795e7;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .footer-text a:hover {
+            color: #eda5f4;
+            text-decoration: underline;
+        }
+
+        /* Decorative Wave Background */
+        .wave {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 180px;
+            background: rgba(238, 140, 230, 0.2);
+            animation: wave 10s linear infinite;
+            transform: translate3d(0, 0, 0);
+            border-top-left-radius: 50%;
+            border-top-right-radius: 50%;
+        }
+
+        @keyframes wave {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Background Wave -->
+    <div class="wave"></div>
+
+    <div class="register-container shadow-lg">
+        <div class="mb-3">
+            <i class="bi bi-building-fill-check logo-icon"></i>
+        </div>
+
+        <h1>Student Registration</h1>
+
+        {% if msg %}
+            <p class="text-danger fw-semibold">{{ msg }}</p>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3 text-start">
+                <label for="name" class="form-label"><i class="bi bi-person-fill"></i> Full Name</label>
+                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label for="mobile" class="form-label"><i class="bi bi-phone-fill"></i> Mobile Number</label>
+                <input type="text" id="mobile" name="mobile" class="form-control" placeholder="Enter your mobile number" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label for="email" class="form-label"><i class="bi bi-envelope-fill"></i> Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="Enter your email" required>
+            </div>
+
+            <div class="mb-3 text-start">
+                <label for="password" class="form-label"><i class="bi bi-lock-fill"></i> Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="Create a password" required>
+            </div>
+
+            <button type="submit" class="btn btn-submit"><i class="bi bi-person-check-fill"></i> Submit</button>
+        </form>
+
+        <div class="footer-text">
+            <p>Already have an account? <a href="{% url 'login_view' %}">Login here</a></p>
+        </div>
+    </div>
+</body>
+</html>
